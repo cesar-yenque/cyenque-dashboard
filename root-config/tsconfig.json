@@ -1,0 +1,12 @@
+{
+  "extends": "ts-config-single-spa",
+  "files": ["src/finance-dashboard-root-config.ts"],
+  "compilerOptions": {
+    "rootDir": "src",
+    "declarationDir": "dist",
+    "moduleResolution": "node",
+    "ignoreDeprecations": "6.0"
+  },
+  "include": ["src/**/*"],
+  "exclude": ["src/**/*.test*"]
+}

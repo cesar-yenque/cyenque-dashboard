@@ -1,0 +1,143 @@
+<div class="widget-wrapper">
+  <!-- ── Search Bar ─────────────────────────────────────────────────────────── -->
+  <div class="search-row">
+    <div class="search-field">
+      <span class="search-icon">⌕</span>
+      <input
+        class="search-input"
+        placeholder="Ciudad..."
+        [value]="city()"
+        (input)="city.set($any($event.target).value)"
+      />
+    </div>
+    <button (click)="search()" class="btn-search" [disabled]="store.isLoading()">Buscar</button>
+    <button (click)="reload()" class="btn-refresh" [disabled]="store.isLoading()">
+      <span class="refresh-icon" [class.spinning]="store.isLoading()">↻</span>
+    </button>
+    <p class="loading-label-autor">Cesar Arturo Yenque Leon</p>
+  </div>
+
+  <!-- ── Loading State ──────────────────────────────────────────────────────── -->
+  @if (store.isLoading()) {
+    <div class="state-loading" role="status" aria-live="polite">
+      <div class="skeleton-grid">
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </div>
+      <p class="loading-label">Obteniendo datos en tiempo real…</p>
+    </div>
+  }
+
+  <!-- ── Error State ────────────────────────────────────────────────────────── -->
+  @if (store.error()) {
+    <div class="state-error" role="alert">
+      <span class="error-icon">⚠</span>
+      <div>
+        <p class="error-title">No se pudo cargar la información</p>
+        <p class="error-detail">{{ store.error() }}</p>
+      </div>
+      <button class="btn-retry" (click)="reload()">Reintentar</button>
+    </div>
+  }
+
+  <!-- ── Success State ──────────────────────────────────────────────────────── -->
+  @if (!store.isLoading() && store.data(); as d) {
+    <div class="data-grid" [class.refreshing]="store.isLoading()">
+      @if (store.state().partialErrors.length) {
+        <div class="warning">⚠️ {{ store.state().partialErrors.join(', ') }}</div>
+      }
+      <!-- Weather Card -->
+      <div class="card card--weather">
+        <div class="card-tag">CLIMA</div>
+        <div class="card-location">
+          <span class="city-name">{{ d.city }}</span>
+          <span class="country-badge">{{ d.country }}</span>
+        </div>
+
+        <div class="weather-main">
+          <span class="weather-emoji"><img [src]="d.icon" /></span>
+          <div class="temp-block">
+            <span class="temp-value">{{ d.temperature }}</span>
+            <span class="temp-unit">°C</span>
+          </div>
+        </div>
+
+        <!-- <p class="weather-desc">{{ d.weather.condition.description | titlecase }}</p> -->
+
+        <div class="weather-meta">
+          <div class="meta-item">
+            <span class="meta-label">Sensación</span>
+            <span class="meta-value">{{ d.feelsLike }}°</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Humedad</span>
+            <span class="meta-value">{{ d.humidity }}%</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Viento</span>
+            <span class="meta-value">{{ d.wind }} m/s</span>
+          </div>
+        </div>
+
+        <!-- <div class="sun-row">
+          <div class="sun-item">
+            <span class="sun-icon">🌅</span>
+            <span>{{ formatTime(d.weather.sunrise) }}</span>
+          </div>
+          <div class="sun-divider"></div>
+          <div class="sun-item">
+            <span class="sun-icon">🌇</span>
+            <span>{{ formatTime(d.weather.sunset) }}</span>
+          </div>
+        </div>
+
+        <div class="temp-range">
+          <span class="range-min">↓ {{ d.weather.temperature.min }}°</span>
+          <div class="range-bar">
+            <div
+              class="range-fill"
+              [style.width.%]="((d.weather.temperature.current - d.weather.temperature.min) /
+                               (d.weather.temperature.max - d.weather.temperature.min)) * 100"
+            ></div>
+          </div>
+          <span class="range-max">↑ {{ d.weather.temperature.max }}°</span>
+        </div> -->
+      </div>
+
+      <!-- Bitcoin Card -->
+      <div class="card card--bitcoin" [class.card--bullish]="true" [class.card--bearish]="true">
+        <div class="card-tag">MERCADO</div>
+        <div class="btc-header">
+          <div class="btc-logo">₿</div>
+          <div>
+            <p class="btc-name">Bitcoin</p>
+            <p class="btc-symbol">{{ d.btcInstrument }}</p>
+          </div>
+        </div>
+
+        <div class="btc-price">${{ d.btcPrice | number: '1.2-2' }}</div>
+
+        <div
+          class="btc-change"
+          [class.positive]="d.btcFlag === 'UP'"
+          [class.negative]="d.btcFlag === 'DOWN'"
+        >
+          <span class="change-arrow">{{ d.btcFlag === 'UP' ? '▲' : '▼' }}</span>
+          <span class="change-pct">{{ d.btcPercentage | number: '1.2-2' }}%</span>
+          <span class="change-label">últimas 24h</span>
+        </div>
+
+        <div class="btc-meta">
+          <div class="meta-item">
+            <span class="meta-label">Vol. 24h</span>
+            <span class="meta-value">{{ formatVolume(d.btcVolume) }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Actualizado</span>
+            <span class="meta-value">{{ formatTime(d.btcLastUpdate) }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

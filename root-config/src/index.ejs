@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "single-spa": "https://cdn.jsdelivr.net/npm/single-spa@6.0.3/lib/es2015/esm/single-spa.min.js"
+    }
+  }
+  </script>
+
+  <!-- SystemJS -->
+  <script src="https://cdn.jsdelivr.net/npm/systemjs/dist/system.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/systemjs/dist/extras/amd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/systemjs/dist/extras/named-exports.min.js"></script>
+
+  <!-- IMPORT MAP -->
+  <script type="systemjs-importmap">
+  {
+    "imports": {
+      "@finance-dashboard/mfe-widget": "//localhost:4201/main.js"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <main></main>
+
+  <script type="module">
+    import "/finance-dashboard-root-config.js";
+  </script>
+
+</body>
+</html>
